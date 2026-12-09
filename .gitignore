@@ -1,0 +1,14 @@
+# Build & IDE artifacts
+target/
+.idea/
+*.iml
+.vscode/
+
+# Personal secrets & local runtime data (NEVER commit)
+.env
+.env.*
+!.env.example
+local-data/
+*.log
+*.mv.db
+*.trace.db
