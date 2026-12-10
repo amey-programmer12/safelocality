@@ -580,6 +580,41 @@
             .check-grid, .haven-grid { grid-template-columns: repeat(2, 1fr); }
             .check-item, .haven, .stat-card, .disclaimer { break-inside: avoid; }
         }
+
+        /* ---------- Auth Pill, Login Modal & Guest Review Gate ---------- */
+        .sl-auth-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--brand-line); font-size: 12.5px; font-weight: 700; color: var(--ink); box-shadow: 0 2px 8px rgba(45, 42, 110, .06); margin-left: 8px; }
+        .sl-auth-pill .sl-auth-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: 0 0 auto; }
+        .sl-auth-pill.guest .sl-auth-dot { background: var(--warn); }
+        .sl-auth-pill .sl-auth-btn { border: 0; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: var(--brand); color: #fff; transition: background .15s; }
+        .sl-auth-pill .sl-auth-btn:hover { background: var(--brand-deep); }
+        .sl-auth-pill .sl-auth-btn.out { background: #f1f0ff; color: var(--brand-deep); }
+        .sl-auth-pill .sl-auth-btn.out:hover { background: #e3e0ff; }
+        .sl-modal input[type="text"] { width: 100%; height: 44px; border: 1px solid var(--brand-line); border-radius: 12px; padding: 0 12px; font-size: 13.5px; color: var(--ink); outline: none; }
+        .sl-auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: #f4f3ff; border-radius: 12px; border: 1px solid var(--brand-line); }
+        .sl-auth-tab { border: 0; background: transparent; border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all .15s; }
+        .sl-auth-tab.active { background: #fff; color: var(--brand-deep); box-shadow: 0 2px 8px rgba(45, 42, 110, .08); }
+        .sl-guest-divider { display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 2px 0; }
+        .sl-guest-divider::before, .sl-guest-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        .sl-review-locked { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); border: 1px solid #fde68a; }
+        .sl-review-locked h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+        .sl-review-locked p { font-size: 13px; color: var(--muted); max-width: 580px; }
+        .sl-posting-as { font-size: 12px; font-weight: 600; color: var(--good); margin-top: 4px; }
+        .reviewer-name { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-right: 4px; }
+        .sl-modal.sl-gate-locked { background: rgba(15, 23, 42, .68); backdrop-filter: blur(8px); }
+        .review { position: relative; }
+        .rev-menu-wrap { position: relative; display: inline-flex; align-items: center; }
+        .rev-dots-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s; }
+        .rev-dots-btn:hover { background: #f4f3ff; color: var(--brand-deep); border-color: var(--brand-line); }
+        .rev-dropdown { position: absolute; right: 0; top: 36px; z-index: 40; min-width: 132px; background: #fff; border: 1px solid var(--brand-line); border-radius: 12px; box-shadow: 0 14px 32px rgba(30, 27, 75, .14); padding: 5px; display: flex; flex-direction: column; gap: 2px; }
+        .rev-dropdown button { border: 0; background: transparent; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .rev-dropdown button:hover { background: #f4f3ff; color: var(--brand-deep); }
+        .rev-dropdown button.danger { color: #be123c; }
+        .rev-dropdown button.danger:hover { background: #fff1f2; color: #9f1239; }
+        .rev-edit-box { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+        .rev-edit-box textarea { width: 100%; border: 1px solid var(--brand-line); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; font-family: inherit; resize: vertical; min-height: 70px; outline: none; }
+        .rev-edit-box textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(91, 75, 224, .14); }
+        .rev-edit-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .rev-edited-tag { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 6px; }
     </style>
 </head>
 <body data-tab="explore">
@@ -684,6 +719,7 @@
             <span class="sl-hdr-pill"><svg class="ic" style="color:var(--brand)"><use href="#i-pin"/></svg> All-India Coverage</span>
             <span class="sl-hdr-pill"><svg class="ic" style="color:var(--good)"><use href="#i-shield-check"/></svg> Verified News &amp; Reviews</span>
             <span class="sl-hdr-pill sos"><svg class="ic"><use href="#i-phone"/></svg> SOS: 112 • Women: 1090</span>
+            <div id="headerAuthSlot" class="sl-auth-pill guest"></div>
         </div>
     </div>
 </header>
@@ -852,13 +888,24 @@
         </div>
 
         <div id="reviewsWorkspace" class="sl-stack">
-            <form onsubmit="submitReview(event)" class="sl-card write-card">
+            <div id="reviewGuestGate" class="sl-card sl-review-locked hidden">
+                <div>
+                    <h3>Sign in to Post a Resident Review</h3>
+                    <p>You are currently browsing in <strong>Guest Mode</strong>. Guests can explore all maps, safety scores, and news, but posting a review requires signing in with your name and email so residents know who shared the observation.</p>
+                </div>
+                <button type="button" onclick="openSlAuthModal('signup')" class="btn btn-primary">
+                    Sign In / Create Account
+                </button>
+            </div>
+
+            <form id="reviewWriteForm" onsubmit="submitReview(event)" class="sl-card write-card">
                 <div class="write-head">
                     <svg class="ic"><use href="#i-pencil"/></svg>
                     <div>
                         <h3>Write a Review</h3>
                         <p>Share your street-level observation about your locality, help others make informed decisions.</p>
                         <p id="reviewLocalityLabel" style="font-weight:600;color:var(--brand);margin-top:2px"></p>
+                        <p id="reviewPostingAs" class="sl-posting-as"></p>
                     </div>
                 </div>
                 <label for="reviewComment" class="sr-only">Street-Level Details (max 600 chars)</label>
@@ -1151,6 +1198,43 @@
     </div>
 </div>
 
+
+<!-- SafeLocality Account / Guest Modal -->
+<div id="slAuthModal" class="hidden sl-modal no-print" role="dialog" aria-modal="true" aria-labelledby="slAuthHeading">
+    <div class="box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <h3 id="slAuthHeading">Welcome to SafeLocality</h3>
+            <button type="button" id="slAuthCloseBtn" onclick="closeSlAuthModal()" class="btn btn-outline btn-sm" style="height:30px;padding:0 10px" aria-label="Close">&times;</button>
+        </div>
+        <p class="hint">Sign in with your email to post resident reviews with your name, or continue as a Guest to explore maps &amp; news.</p>
+        <div class="sl-auth-tabs" role="tablist">
+            <button type="button" id="slAuthTabSignin" class="sl-auth-tab active" onclick="setSlAuthMode('signin')">Sign In</button>
+            <button type="button" id="slAuthTabSignup" class="sl-auth-tab" onclick="setSlAuthMode('signup')">Create Account</button>
+        </div>
+        <form id="slAuthForm" onsubmit="handleAuthSubmit(event)" style="display:flex;flex-direction:column;gap:10px">
+            <div id="slAuthNameWrap" class="hidden">
+                <label for="slAuthName">Full Name (shown on your reviews)</label>
+                <input id="slAuthName" type="text" maxlength="80" placeholder="e.g., Amey Shirdhonkar" autocomplete="name" />
+            </div>
+            <div>
+                <label for="slAuthEmail">Email Address</label>
+                <input id="slAuthEmail" type="email" maxlength="254" required placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div>
+                <label for="slAuthPassword">Password (min 6 characters)</label>
+                <input id="slAuthPassword" type="password" minlength="6" maxlength="128" required placeholder="Enter a unique password" autocomplete="current-password" />
+                <p class="hint" style="margin-top:4px">Saved locally in this browser. Never reuse your real email or banking password.</p>
+            </div>
+            <p id="slAuthError" class="err hidden" role="alert"></p>
+            <button type="submit" id="slAuthSubmitBtn" class="btn btn-primary" style="width:100%;justify-content:center;height:44px">Sign In</button>
+        </form>
+        <div class="sl-guest-divider">or</div>
+        <button type="button" onclick="continueAsGuest()" class="btn btn-outline" style="width:100%;justify-content:center;height:42px">
+            Continue as Guest
+        </button>
+    </div>
+</div>
+
 <!-- Report modal (News section) -->
 <div id="newsReportModal" class="hidden sl-modal no-print" role="dialog" aria-modal="true" aria-labelledby="newsReportTitle">
     <div class="box">
@@ -1204,6 +1288,7 @@
     let autocompleteTimer = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
+        initAuth();
         await initMap();
         setupAutocomplete();
         setupCompareAutocomplete('compareInputA', 'compareDropdownA');
@@ -1407,6 +1492,8 @@
             document.getElementById('backfillBtn').disabled = false;
             document.getElementById('refreshBtn').disabled = false;
             document.getElementById('compareInputA').value = `${data.name}, ${data.city}`;
+            newsArticles = [];
+            newsUpdatedAt = null;
             renderAreaIntelligence(data);
         } catch (err) {
             showBanner('error', 'Network error while querying SafeLocality backend.');
@@ -1632,34 +1719,69 @@
     }
 
     function renderReviewList(reviews, emptyText) {
-        if (!reviews.length) {
+        const deletedIds = getLocallyDeletedReviewIds();
+        const editedMap = getLocallyEditedReviews();
+        const visible = (reviews || []).filter(r => !deletedIds.includes(String(r.id)));
+        if (!visible.length) {
             return `<p class="empty-line">${emptyText}</p>`;
         }
-        return reviews.map(r => `
-            <div class="review">
+        return visible.map(r => {
+            const authorMeta = lookupLocalReviewAuthor(r);
+            const authorName = r.authorName || r.reviewerName || r.userName || (authorMeta && authorMeta.name) || 'Resident';
+            const canManage = isOwnReview(r, authorMeta);
+            const localEdit = editedMap[String(r.id)];
+            const displayText = localEdit ? localEdit.text : r.commentText;
+            const isEdited = Boolean(localEdit || r.edited);
+            return `
+            <div class="review" id="review-card-${r.id}">
                 <div class="avatar"><svg class="ic"><use href="#i-user"/></svg></div>
                 <div style="min-width:0">
                     <div class="who">
+                        <span class="reviewer-name">${escapeHtml(authorName)}</span>
                         <span class="pill issue">${escapeHtml(String(r.issueType || '').toLowerCase().replace(/_/g, ' '))}</span>
                         <span class="pill time"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>${escapeHtml(r.timeWindow)}</span>
                         <span class="pill loc"><svg class="ic" style="width:13px;height:13px"><use href="#i-pin"/></svg>${escapeHtml(r.localityName)}</span>
                     </div>
-                    <p class="quote">${escapeHtml(r.commentText)}</p>
+                    <p class="quote" id="review-quote-${r.id}">${escapeHtml(displayText)}${isEdited ? '<span class="rev-edited-tag">(edited)</span>' : ''}</p>
+                    <div id="review-edit-wrap-${r.id}" class="rev-edit-box hidden">
+                        <textarea id="review-edit-input-${r.id}" maxlength="600">${escapeHtml(displayText)}</textarea>
+                        <div class="rev-edit-actions">
+                            <button type="button" onclick="cancelEditReview(${r.id})" class="btn btn-outline btn-sm">Cancel</button>
+                            <button type="button" onclick="saveEditedReview(${r.id})" class="btn btn-primary btn-sm">Save</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="actions">
-                    <button onclick="voteReview(${r.id}, 'HELPFUL')" class="vote helpful">
-                        <svg class="ic"><use href="#i-thumb"/></svg> Helpful (${r.helpfulVotes})
-                    </button>
-                    <button onclick="voteReview(${r.id}, 'IMPROVED')" class="vote improved">
-                        <svg class="ic"><use href="#i-leaf"/></svg> Area Improved (${r.improvedFlags})
-                    </button>
+                <div class="actions" style="flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                        <button onclick="voteReview(${r.id}, 'HELPFUL')" class="vote helpful">
+                            <svg class="ic"><use href="#i-thumb"/></svg> Helpful (${r.helpfulVotes})
+                        </button>
+                        <button onclick="voteReview(${r.id}, 'IMPROVED')" class="vote improved">
+                            <svg class="ic"><use href="#i-leaf"/></svg> Area Improved (${r.improvedFlags})
+                        </button>
+                    </div>
+                    ${canManage ? `
+                    <div class="rev-menu-wrap" onclick="event.stopPropagation()">
+                        <button type="button" class="rev-dots-btn" onclick="toggleReviewMenu(${r.id})" aria-label="Review options" title="Edit or Delete">&#8942;</button>
+                        <div id="review-menu-${r.id}" class="rev-dropdown hidden">
+                            <button type="button" onclick="startEditReview(${r.id})">&#9998; Edit</button>
+                            <button type="button" class="danger" onclick="deleteOwnReview(${r.id})">&#128465; Delete</button>
+                        </div>
+                    </div>` : ''}
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     async function submitReview(e) {
         e.preventDefault();
+        const session = getAuthSession();
+        if (!session || session.mode !== 'user') {
+            showBanner('info', 'Guest mode is read-only for reviews. Please sign in with your name and email to post.');
+            openSlAuthModal('signup');
+            return;
+        }
         if (!currentAreaData) {
             showBanner('info', 'Please search for and select a locality in Tab 1 before posting your review.');
             return;
@@ -1675,7 +1797,9 @@
             localityId: currentAreaData.localityId,
             issueType: document.getElementById('reviewIssueType').value,
             timeWindow: document.getElementById('reviewTimeWindow').value,
-            commentText
+            commentText,
+            authorName: session.name,
+            reviewerName: session.name
         };
         const resp = await fetch('/api/reviews', {
             method: 'POST',
@@ -1687,8 +1811,9 @@
             showBanner('error', data.error || 'Could not post review.');
             return;
         }
+        saveLocalReviewAuthor(data && data.id, currentAreaData.localityId, commentText, session.name, session.email);
         document.getElementById('reviewComment').value = '';
-        showBanner('success', 'Thank you! Your resident observation has been posted.');
+        showBanner('success', `Thank you, ${session.name}! Your resident observation has been posted.`);
         await executeSearch();
     }
 
@@ -2014,19 +2139,28 @@
 
     function syncNewsFromCurrentArea(data) {
         const extracted = extractArticlesFromArea(data);
-        if (!extracted.length) return;
-        cachedAreaArticles = dedupeNews([...extracted, ...cachedAreaArticles]);
-        if (!newsArticles.length || newsIsDemo || newsFromAreaBridge) {
-            newsArticles = cachedAreaArticles;
-            newsIsDemo = false;
-            newsFromAreaBridge = true;
-            newsUpdatedAt = new Date();
+        cachedAreaArticles = extracted;
+        newsArticles = extracted;
+        newsIsDemo = false;
+        newsFromAreaBridge = true;
+        newsSelectedArea = 'all';
+        newsUpdatedAt = new Date();
+        if (extracted.length) {
             setTicker(newsArticles, false);
-            if (document.body.getAttribute('data-tab') === 'news') {
-                setNewsNotice(null);
-                renderNews();
-                refreshEngagement();
+        } else {
+            const areaName = data && data.name ? `${data.name}${data.city ? ', ' + data.city : ''}` : 'this locality';
+            setTicker([], false, `0 verified crime reports found for ${areaName}.`);
+        }
+        if (document.body.getAttribute('data-tab') === 'news') {
+            if (extracted.length) {
+                const areaName = data && data.name ? `${escapeHtml(data.name)}${data.city ? ', ' + escapeHtml(data.city) : ''}` : 'this locality';
+                setNewsNotice('warn', `<strong>Showing verified news for ${areaName}.</strong>`);
+            } else {
+                const areaName = data && data.name ? `${escapeHtml(data.name)}${data.city ? ', ' + escapeHtml(data.city) : ''}` : 'this locality';
+                setNewsNotice('warn', `<strong>0 verified news reports found for ${areaName}.</strong> Search another locality in Tab 1 or click <strong>Backfill 24-Mo History</strong>.`);
             }
+            renderNews();
+            refreshEngagement();
         }
     }
 
@@ -2230,7 +2364,15 @@
         const ctrl = new AbortController();
         const timeout = setTimeout(() => ctrl.abort(), NEWS_TIMEOUT_MS);
         try {
-            const resp = await fetch(`${NEWS_API_URL}${NEWS_API_URL.includes('?') ? '&' : '?'}limit=60`, {
+            const params = new URLSearchParams({ limit: '60' });
+            if (currentAreaData && currentAreaData.name) {
+                params.set('area', currentAreaData.name);
+            }
+            if (currentAreaData && currentAreaData.city) {
+                params.set('city', currentAreaData.city);
+            }
+            const sep = NEWS_API_URL.includes('?') ? '&' : '?';
+            const resp = await fetch(`${NEWS_API_URL}${sep}${params.toString()}`, {
                 signal: ctrl.signal,
                 headers: { Accept: 'application/json' },
                 cache: 'no-store'
@@ -2245,7 +2387,7 @@
                 .sort((x, y) => new Date(y.publishedAt) - new Date(x.publishedAt)));
             return { articles, stale: Boolean(data.stale), fromAreaBridge: false };
         } catch (err) {
-            if (cachedAreaArticles.length) {
+            if (currentAreaData || cachedAreaArticles.length) {
                 return { articles: cachedAreaArticles, stale: false, fromAreaBridge: true };
             }
             throw err;
@@ -2275,7 +2417,14 @@
             newsFromAreaBridge = Boolean(fromAreaBridge);
             newsUpdatedAt = new Date();
             if (fromAreaBridge) {
-                setNewsNotice('warn', '<strong>Showing verified news from your searched localities.</strong> Search additional colonies in Tab 1 to add more verified reports here.');
+                const areaName = currentAreaData && currentAreaData.name
+                    ? `${escapeHtml(currentAreaData.name)}${currentAreaData.city ? ', ' + escapeHtml(currentAreaData.city) : ''}`
+                    : 'this locality';
+                if (live.length) {
+                    setNewsNotice('warn', `<strong>Showing verified news for ${areaName}.</strong>`);
+                } else {
+                    setNewsNotice('warn', `<strong>0 verified news reports found for ${areaName}.</strong> Search another locality in Tab 1 or click <strong>Backfill 24-Mo History</strong>.`);
+                }
             } else if (stale) {
                 setNewsNotice('warn', '<strong>Showing cached news.</strong> The server could not reach external news sources just now.');
             } else if (!live.length) {
@@ -2283,7 +2432,11 @@
             } else {
                 setNewsNotice(null);
             }
-            if (live.length) setTicker(live, false);
+            if (live.length) {
+                setTicker(live, false);
+            } else if (fromAreaBridge && currentAreaData) {
+                setTicker([], false, `0 verified crime reports found for ${currentAreaData.name}${currentAreaData.city ? ', ' + currentAreaData.city : ''}.`);
+            }
         } catch (err) {
             if (hadCards) {
                 setNewsNotice(null);
@@ -2952,6 +3105,297 @@
 
     function escapeJs(str) {
         return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // ---------- Account / Guest Authentication (Browser-Local) ----------
+    const AUTH_USERS_KEY = 'sl_auth_users_v1';
+    const AUTH_SESSION_KEY = 'sl_auth_session_v1';
+    const REVIEW_AUTHORS_KEY = 'sl_review_authors_v1';
+    const DELETED_REVIEWS_KEY = 'sl_deleted_reviews_v1';
+    const EDITED_REVIEWS_KEY = 'sl_edited_reviews_v1';
+    let currentAuthMode = 'signin';
+
+    function getAuthUsers() {
+        try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '[]'); }
+        catch (_) { return []; }
+    }
+
+    function saveAuthUsers(users) {
+        try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch (_) {}
+    }
+
+    function getAuthSession() {
+        try { return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); }
+        catch (_) { return null; }
+    }
+
+    function setAuthSession(session) {
+        try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session)); } catch (_) {}
+        syncAuthUI();
+    }
+
+    async function hashPassword(pw) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sl_salt_' + pw));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 0;
+        for (let i = 0; i < pw.length; i++) { h = ((h << 5) - h) + pw.charCodeAt(i); h |= 0; }
+        return 'fb_' + String(h);
+    }
+
+    function saveLocalReviewAuthor(reviewId, localityId, commentText, authorName, authorEmail) {
+        try {
+            const map = JSON.parse(localStorage.getItem(REVIEW_AUTHORS_KEY) || '{}');
+            const entry = { name: authorName, email: authorEmail || '' };
+            if (reviewId != null) map['id:' + reviewId] = entry;
+            const txtKey = 'txt:' + String(localityId || '') + ':' + String(commentText || '').trim().slice(0, 60);
+            map[txtKey] = entry;
+            localStorage.setItem(REVIEW_AUTHORS_KEY, JSON.stringify(map));
+        } catch (_) {}
+    }
+
+    function lookupLocalReviewAuthor(r) {
+        try {
+            const map = JSON.parse(localStorage.getItem(REVIEW_AUTHORS_KEY) || '{}');
+            let val = (r && r.id != null && map['id:' + r.id]) || null;
+            if (!val) {
+                const txtKey = 'txt:' + String((r && r.localityId) || (currentAreaData && currentAreaData.localityId) || '') + ':' + String((r && r.commentText) || '').trim().slice(0, 60);
+                val = map[txtKey] || null;
+            }
+            if (!val) return null;
+            return typeof val === 'string' ? { name: val, email: '' } : val;
+        } catch (_) { return null; }
+    }
+
+    function isOwnReview(r, authorMeta) {
+        const session = getAuthSession();
+        if (!session || session.mode !== 'user') return false;
+        if (r && r.authorEmail && session.email && r.authorEmail.toLowerCase() === session.email.toLowerCase()) return true;
+        if (authorMeta && authorMeta.email && session.email && authorMeta.email.toLowerCase() === session.email.toLowerCase()) return true;
+        if (authorMeta && authorMeta.name && session.name && authorMeta.name === session.name && !authorMeta.email) return true;
+        return false;
+    }
+
+    function getLocallyDeletedReviewIds() {
+        try { return JSON.parse(localStorage.getItem(DELETED_REVIEWS_KEY) || '[]').map(String); }
+        catch (_) { return []; }
+    }
+
+    function getLocallyEditedReviews() {
+        try { return JSON.parse(localStorage.getItem(EDITED_REVIEWS_KEY) || '{}'); }
+        catch (_) { return {}; }
+    }
+
+    function toggleReviewMenu(reviewId) {
+        document.querySelectorAll('.rev-dropdown').forEach(el => {
+            if (el.id !== 'review-menu-' + reviewId) el.classList.add('hidden');
+        });
+        const menu = document.getElementById('review-menu-' + reviewId);
+        if (menu) menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.rev-dropdown').forEach(el => el.classList.add('hidden'));
+    });
+
+    function startEditReview(reviewId) {
+        document.querySelectorAll('.rev-dropdown').forEach(el => el.classList.add('hidden'));
+        const q = document.getElementById('review-quote-' + reviewId);
+        const w = document.getElementById('review-edit-wrap-' + reviewId);
+        const inp = document.getElementById('review-edit-input-' + reviewId);
+        if (q) q.classList.add('hidden');
+        if (w) w.classList.remove('hidden');
+        if (inp) inp.focus();
+    }
+
+    function cancelEditReview(reviewId) {
+        const q = document.getElementById('review-quote-' + reviewId);
+        const w = document.getElementById('review-edit-wrap-' + reviewId);
+        if (w) w.classList.add('hidden');
+        if (q) q.classList.remove('hidden');
+    }
+
+    async function saveEditedReview(reviewId) {
+        const inp = document.getElementById('review-edit-input-' + reviewId);
+        const newText = (inp && inp.value || '').trim();
+        if (!newText) {
+            showBanner('error', 'Review text cannot be empty.');
+            if (inp) inp.focus();
+            return;
+        }
+        let backendUpdated = false;
+        try {
+            const resp = await fetch(`/api/reviews/${reviewId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ commentText: newText })
+            });
+            if (resp.ok) backendUpdated = true;
+        } catch (_) {}
+
+        try {
+            const map = getLocallyEditedReviews();
+            map[String(reviewId)] = { text: newText, at: Date.now() };
+            localStorage.setItem(EDITED_REVIEWS_KEY, JSON.stringify(map));
+        } catch (_) {}
+
+        if (backendUpdated) {
+            showBanner('success', 'Your review has been updated.');
+            await executeSearch();
+        } else {
+            if (currentAreaData) {
+                document.getElementById('tier1ReviewsList').innerHTML = renderReviewList(currentAreaData.tier1Reviews || [], 'No resident reviews submitted yet for this exact area.');
+                document.getElementById('tier2ReviewsList').innerHTML = renderReviewList(currentAreaData.tier2Reviews || [], 'No surrounding area reviews yet.');
+            }
+            showBanner('success', 'Review updated.');
+        }
+    }
+
+    async function deleteOwnReview(reviewId) {
+        if (!confirm('Delete your review?')) return;
+        let backendDeleted = false;
+        try {
+            const resp = await fetch(`/api/reviews/${reviewId}`, { method: 'DELETE' });
+            if (resp.ok) backendDeleted = true;
+        } catch (_) {}
+
+        if (backendDeleted) {
+            showBanner('success', 'Your review has been deleted.');
+            await executeSearch();
+        } else {
+            try {
+                const list = getLocallyDeletedReviewIds();
+                if (!list.includes(String(reviewId))) list.push(String(reviewId));
+                localStorage.setItem(DELETED_REVIEWS_KEY, JSON.stringify(list));
+            } catch (_) {}
+            if (currentAreaData) {
+                document.getElementById('tier1ReviewsList').innerHTML = renderReviewList(currentAreaData.tier1Reviews || [], 'No resident reviews submitted yet for this exact area.');
+                document.getElementById('tier2ReviewsList').innerHTML = renderReviewList(currentAreaData.tier2Reviews || [], 'No surrounding area reviews yet.');
+            }
+            showBanner('success', 'Your review has been deleted.');
+        }
+    }
+
+    function initAuth() {
+        const session = getAuthSession();
+        syncAuthUI();
+        if (!session) {
+            openSlAuthModal('signin', true);
+        }
+    }
+
+    function syncAuthUI() {
+        const session = getAuthSession() || { mode: 'guest' };
+        const isUser = session.mode === 'user' && session.name;
+        const slot = document.getElementById('headerAuthSlot');
+        if (slot) {
+            slot.className = 'sl-auth-pill' + (isUser ? '' : ' guest');
+            slot.innerHTML = isUser
+                ? `<span class="sl-auth-dot" aria-hidden="true"></span><span>${escapeHtml(session.name)}</span><button type="button" class="sl-auth-btn out" onclick="signOutAuth()">Sign Out</button>`
+                : `<span class="sl-auth-dot" aria-hidden="true"></span><span>Guest Mode</span><button type="button" class="sl-auth-btn" onclick="openSlAuthModal('signin')">Sign In</button>`;
+        }
+        const gate = document.getElementById('reviewGuestGate');
+        const form = document.getElementById('reviewWriteForm');
+        const postingAs = document.getElementById('reviewPostingAs');
+        if (gate && form) {
+            if (isUser) {
+                gate.classList.add('hidden');
+                form.classList.remove('hidden');
+                if (postingAs) postingAs.textContent = `Posting as: ${session.name} (${session.email})`;
+            } else {
+                gate.classList.remove('hidden');
+                form.classList.add('hidden');
+                if (postingAs) postingAs.textContent = '';
+            }
+        }
+    }
+
+    function openSlAuthModal(mode = 'signin', lockedGate = false) {
+        setSlAuthMode(mode);
+        const err = document.getElementById('slAuthError');
+        if (err) { err.textContent = ''; err.classList.add('hidden'); }
+        const modal = document.getElementById('slAuthModal');
+        const closeBtn = document.getElementById('slAuthCloseBtn');
+        const mustChoose = lockedGate || !getAuthSession();
+        if (closeBtn) closeBtn.classList.toggle('hidden', mustChoose);
+        modal.classList.toggle('sl-gate-locked', mustChoose);
+        modal.classList.remove('hidden');
+    }
+
+    function closeSlAuthModal() {
+        if (!getAuthSession()) return; // Strict gate: must Sign In or click Continue as Guest
+        const modal = document.getElementById('slAuthModal');
+        modal.classList.remove('sl-gate-locked');
+        modal.classList.add('hidden');
+    }
+
+    function setSlAuthMode(mode) {
+        currentAuthMode = mode === 'signup' ? 'signup' : 'signin';
+        const isSignup = currentAuthMode === 'signup';
+        document.getElementById('slAuthTabSignin').classList.toggle('active', !isSignup);
+        document.getElementById('slAuthTabSignup').classList.toggle('active', isSignup);
+        document.getElementById('slAuthNameWrap').classList.toggle('hidden', !isSignup);
+        document.getElementById('slAuthName').required = isSignup;
+        document.getElementById('slAuthSubmitBtn').textContent = isSignup ? 'Create Account & Sign In' : 'Sign In';
+        document.getElementById('slAuthPassword').autocomplete = isSignup ? 'new-password' : 'current-password';
+        const err = document.getElementById('slAuthError');
+        if (err) { err.textContent = ''; err.classList.add('hidden'); }
+    }
+
+    async function handleAuthSubmit(e) {
+        e.preventDefault();
+        const errEl = document.getElementById('slAuthError');
+        const showErr = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+        errEl.classList.add('hidden');
+
+        const email = document.getElementById('slAuthEmail').value.trim().toLowerCase();
+        const password = document.getElementById('slAuthPassword').value;
+        const name = document.getElementById('slAuthName').value.trim();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return showErr('Please enter a valid email address.');
+        }
+        if (password.length < 6) {
+            return showErr('Password must be at least 6 characters.');
+        }
+
+        const pwHash = await hashPassword(password);
+        const users = getAuthUsers();
+
+        if (currentAuthMode === 'signup') {
+            if (name.length < 2) {
+                return showErr('Please enter your full name so it can appear on your reviews.');
+            }
+            if (users.some(u => u.email === email)) {
+                return showErr('An account with this email already exists. Please Sign In instead.');
+            }
+            users.push({ name, email, pwHash });
+            saveAuthUsers(users);
+            setAuthSession({ mode: 'user', name, email });
+            closeSlAuthModal();
+            showBanner('success', `Welcome, ${name}! You can now post resident reviews.`);
+        } else {
+            const match = users.find(u => u.email === email && u.pwHash === pwHash);
+            if (!match) {
+                return showErr('Invalid email or password. If you are new, click "Create Account" above.');
+            }
+            setAuthSession({ mode: 'user', name: match.name, email: match.email });
+            closeSlAuthModal();
+            showBanner('success', `Signed in as ${match.name}.`);
+        }
+        document.getElementById('slAuthPassword').value = '';
+    }
+
+    function continueAsGuest() {
+        setAuthSession({ mode: 'guest' });
+        closeSlAuthModal();
+        showBanner('info', 'Browsing in Guest Mode. Sign in anytime from the top bar to post a review.');
+    }
+
+    function signOutAuth() {
+        setAuthSession({ mode: 'guest' });
+        showBanner('info', 'Signed out. Switched to Guest Mode.');
     }
 </script>
 </body>
