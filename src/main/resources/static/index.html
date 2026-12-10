@@ -1214,7 +1214,7 @@
         <form id="slAuthForm" onsubmit="handleAuthSubmit(event)" style="display:flex;flex-direction:column;gap:10px">
             <div id="slAuthNameWrap" class="hidden">
                 <label for="slAuthName">Full Name (shown on your reviews)</label>
-                <input id="slAuthName" type="text" maxlength="80" placeholder="e.g., Amey Shirdhonkar" autocomplete="name" />
+                <input id="slAuthName" type="text" maxlength="80" placeholder="e.g., Enter your full name" autocomplete="name" />
             </div>
             <div>
                 <label for="slAuthEmail">Email Address</label>
@@ -1446,11 +1446,16 @@
         });
     }
 
+    let bannerAutoHideTimer = null;
     function showBanner(type, message) {
         const banner = document.getElementById('statusBanner');
         banner.className = 'sl-banner ' + (type === 'error' ? 'error' : type === 'info' ? 'info' : 'success');
         banner.textContent = message;
         banner.classList.remove('hidden');
+        if (bannerAutoHideTimer) clearTimeout(bannerAutoHideTimer);
+        if (type !== 'error') {
+            bannerAutoHideTimer = setTimeout(() => hideBanner(), 3500);
+        }
     }
 
     function hideBanner() {
@@ -2092,7 +2097,7 @@
     // ---------------------------------------------------------------
     const NEWS_API_URL = ((document.querySelector('meta[name="news-api-url"]') || {}).content || '/api/news').trim();
     const NEWS_REFRESH_MS = 5 * 60 * 1000;
-    const NEWS_TIMEOUT_MS = 8000;
+    const NEWS_TIMEOUT_MS = 25000;
     let newsTimer = null;
     let newsBusy = false;
     let newsSelectedArea = 'all';
@@ -3261,7 +3266,6 @@
         } catch (_) {}
 
         if (backendDeleted) {
-            showBanner('success', 'Your review has been deleted.');
             await executeSearch();
         } else {
             try {
@@ -3273,7 +3277,7 @@
                 document.getElementById('tier1ReviewsList').innerHTML = renderReviewList(currentAreaData.tier1Reviews || [], 'No resident reviews submitted yet for this exact area.');
                 document.getElementById('tier2ReviewsList').innerHTML = renderReviewList(currentAreaData.tier2Reviews || [], 'No surrounding area reviews yet.');
             }
-            showBanner('success', 'Your review has been deleted.');
+
         }
     }
 
